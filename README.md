@@ -42,6 +42,7 @@ You can also call the other skills directly:
 | `sharpen` | you want a prompt made deeper, not bigger, before you send it. It returns the rewritten prompt, which asks the agent to prototype any choice an experiment can settle, and doesn't do the task |
 | `reframe` | you can't name what you're building, so you can't ask an agent for it clearly. It lists the problems your description could be, teaches the expert terms for the likeliest, with checked sources, and rewrites your description with them |
 | `correct` | agents keep repeating the same mistake in a repo and each one should become impossible |
+| `no-prose` | your agent-facing docs, rules, and skills have grown. It turns enforceable rules into code, types, lints, or tests, deletes prose a check already covers, and drops the rest unless it wins a blinded ablation |
 | `benchmark-checklist` | you ran a benchmark and want the measurement vetted before you report it |
 | `blast-radius` | a small-looking change might break something else |
 | `architect` | code crosses a function boundary and the caller's shape should be settled first |
