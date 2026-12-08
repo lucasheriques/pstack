@@ -35,6 +35,7 @@ Upstream slugs (`claude-opus-5-5-max`, `gpt-5.6-sol-max`, `grok-4.7-xhigh-fast`,
 |---|---|
 | `~/.cursor/skills/`, `.cursor/skills/` | `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/skills/`, `.claude/skills/` |
 | `.cursor/rules/*.mdc` | the project's `CLAUDE.md` |
+| `.cursor/rules/**` as a place rules live, or a path-scoped rule | `.claude/rules/**` |
 | `~/.cursor/projects/<slug>/agent-transcripts/<uuid>/<uuid>.jsonl` | `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/<slug>/<session-id>.jsonl`, where `<slug>` is the absolute working directory with every non-alphanumeric character replaced by `-`. Subagent transcripts are `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/projects/<slug>/<session-id>/subagents/agent-<id>.jsonl`. A skill gets its own session id as `${CLAUDE_SESSION_ID}` |
 | a principle skill `principle-<name>`, "the **<name>** principle skill", or "the **principle-<name>** skill" | `skills/poteto-mode/principles/principle-<name>.md`. Write the `**principle-<name>**` token in prose; the lint resolves it |
 | the agent store ("path in the system prompt") | a path the root names in the brief |
