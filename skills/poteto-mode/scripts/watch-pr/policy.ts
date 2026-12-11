@@ -52,6 +52,8 @@ async function mergeAssessment(
 }
 const AUTOMATION_TOKENS = [
   "bugbot",
+  "claude code review",
+  "code review",
   "security review",
   "pr review automation",
   "review automation",
@@ -174,7 +176,7 @@ function gateBlocker(
 ): T.MergeBlocker | null {
   const reason = gateReason(row, allowDraft);
   return reason === null ||
-    (reason === "draft-pr" &&
+    ((reason === "draft-pr" || reason === "changes-requested") &&
       row.kind === "open" &&
       row.ci.kind === "ci-pending")
     ? null

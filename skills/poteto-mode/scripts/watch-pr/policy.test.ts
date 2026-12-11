@@ -222,6 +222,33 @@ it("waits on a draft while checks are pending, then reports the draft gate", asy
   });
 });
 
+it("waits on changes-requested while checks or review automation are pending, then reports the gate once settled", async () => {
+  const pendingReview = await readSnapshot({
+    reader: fakeReader({
+      facts: { reviewDecision: "CHANGES_REQUESTED" },
+      fastPath: { kind: "checks", checks: [pendingCheck("Claude Code Review")] },
+    }),
+    context: context(13),
+    pendingHistory: "omit",
+    allowDraft: false,
+  });
+  expect(pendingReview.kind).toBe("open");
+  if (pendingReview.kind !== "open") throw new Error("expected open snapshot");
+  expect(pendingReview.reviewAutomationRunning).toBe(true);
+  expect(classifyPr(pendingReview).kind).toBe("waiting");
+
+  const settledStillBlocked = await readSnapshot({
+    reader: fakeReader({ facts: { reviewDecision: "CHANGES_REQUESTED" } }),
+    context: context(13),
+    pendingHistory: "omit",
+    allowDraft: false,
+  });
+  expect(classifyPr(settledStillBlocked)).toMatchObject({
+    kind: "blocker",
+    blocker: { kind: "merge-gate", reason: "changes-requested" },
+  });
+});
+
 describe("queued-stack cadence", () => {
   async function openSnapshot(pr: PrContext) {
     return readSnapshot({
